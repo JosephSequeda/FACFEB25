@@ -1,0 +1,199 @@
+<div class="dashboard">
+    <div class="dashboard__container" *ngIf="role != 'Responsable'">
+        <div class="dashboard__title">
+            <label>Dashboard</label>
+        </div>
+        <div class="dashboard__sub-title">
+            <label>Listado de proyectos relacionados</label>
+        </div>
+        <div class="dashboard__container--title">
+            <label>Proyectos Activos</label>
+        </div>
+
+        <mat-form-field>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Filtrar Proyectos">
+          </mat-form-field>
+        <div class="dashboard__container">            
+            <mat-table [dataSource]="dataSource" matSort>
+
+                <!--- Nombre del Proyecto Column -->
+                <ng-container matColumnDef="nombreProyecto">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>🏷️ Nombre </mat-header-cell>
+                  <mat-cell *matCellDef="let proyecto"><span class="material-icons">text_snippet</span> {{proyecto.nombreProyecto}} </mat-cell>
+                </ng-container>
+              
+                <!--- Convenio Column -->
+                <!-- (Suponiendo que 'convenio' es una propiedad de tu objeto proyecto) -->
+                <ng-container matColumnDef="nombreConvocatoria">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header>📜 Convenio </mat-header-cell>
+                  <mat-cell *matCellDef="let proyecto"> {{proyecto.nombreConvocatoria}} </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="ProyectoBloqueado">
+                    <mat-header-cell *matHeaderCellDef>🏳️ Estado</mat-header-cell>
+                    <mat-cell *matCellDef="let proyecto">
+                        <div class="badge" [ngClass]="{'badge-active': !proyecto.ProyectoBloqueado, 'badge-inactive': proyecto.ProyectoBloqueado}">
+                            {{ proyecto.ProyectoBloqueado ? 'Bloqueado' : 'Activo' }}
+                          </div>
+                      </mat-cell>
+                                        
+                  </ng-container>
+              
+
+                  <ng-container matColumnDef="finalizado">
+                    <mat-header-cell *matHeaderCellDef>🏁 Finalizado</mat-header-cell>
+                    <mat-cell *matCellDef="let proyecto">
+                        <span class="badge" [ngClass]="{'badge-success': proyecto.finalizado, 'badge-danger': !proyecto.finalizado}">
+                            {{ proyecto.finalizado ? 'SÍ' : 'NO' }}
+                        </span>
+                      </mat-cell>                    
+                  </ng-container>
+                  
+
+                  <ng-container matColumnDef="date">
+                    <mat-header-cell *matHeaderCellDef mat-sort-header>📅 Fecha de Creacion </mat-header-cell>
+                    <mat-cell *matCellDef="let proyecto"> {{proyecto.date}} </mat-cell>
+                  </ng-container>
+                  
+                  <ng-container matColumnDef="acciones">
+                    <mat-header-cell *matHeaderCellDef>🛠️ Acciones </mat-header-cell>
+                    <mat-cell *matCellDef="let proyecto">                         
+                        <div class="dashboard-actions">
+
+                            <div matTooltipClass="tooltip-white"
+                                matTooltip="Ver Seguimiento"
+                                matTooltipPosition="above"
+                                class="action-icon square-orange-icon"
+                                (click)="goToDetail(proyecto.idProyecto)">
+                                <span class="material-icons">find_in_page</span>
+                                
+                            </div>
+
+                            <div matTooltipClass="tooltip-white"
+                                matTooltip="Ver PDF"
+                                matTooltipPosition="above"
+                                class="action-icon square-red-icon"
+                                (click)="viewPDF(proyecto.idProyecto)">
+                                <span class="material-icons">picture_as_pdf</span>
+                            </div>
+                        </div>    
+                    </mat-cell>
+                </ng-container>
+                
+
+                <!-- ... otras columnas -->
+              
+                <!-- Definir las columnas que serán mostradas en la tabla -->
+                <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+              
+              </mat-table>
+              
+              <!-- Paginador -->
+              <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+              
+        </div>
+    </div>
+
+    <div class="dashboard__container" *ngIf="role === 'Comandante'">        
+        <div class="dashboard__container--title">
+            <label>Investigadores Activos</label>   
+        </div>
+        <mat-form-field>
+            <input matInput (keyup)="aplicarFiltroInvestigadores($event)" placeholder="Filtrar Investigador">
+          </mat-form-field>
+        <div class="dashboard__container">            
+            <mat-table [dataSource]="dataSourceInvestigadoresEnCentros" matSort>
+
+                
+                <ng-container matColumnDef="nombre">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header> Investigador </mat-header-cell>
+                  <mat-cell *matCellDef="let investigador"><span class="material-icons">account_box</span> {{investigador.nombre}} </mat-cell>
+                </ng-container>
+              
+                
+                <ng-container matColumnDef="identificacion">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header> Identificacion </mat-header-cell>
+                  <mat-cell *matCellDef="let investigador"> {{investigador.identificacion}} </mat-cell>
+                </ng-container>
+
+                <ng-container matColumnDef="dedicacion">
+                    <mat-header-cell *matHeaderCellDef> Dedicacion</mat-header-cell>
+                    <mat-cell *matCellDef="let investigador">{{investigador.dedicacion}}</mat-cell>                                       
+                </ng-container>
+                                
+                  
+                  <ng-container matColumnDef="acciones">
+                    <mat-header-cell *matHeaderCellDef> Acciones </mat-header-cell>
+                    <mat-cell *matCellDef="let investigador">                         
+                        <div class="dashboard-actions">
+                            
+                            
+                          
+                            <div matTooltipClass="tooltip-white"
+                                matTooltip="Ver Investigador"
+                                matTooltipPosition="above"
+                                class="action-icon square-green-icon"
+                                (click)="viewDetail(investigador)">
+                                <span class="material-icons">find_in_page</span>
+                            </div>
+
+                        </div>
+
+                    </mat-cell>
+
+                </ng-container>
+                
+
+                <!-- ... otras columnas -->
+              
+                <!-- Definir las columnas que serán mostradas en la tabla -->
+                <mat-header-row *matHeaderRowDef="displayedColumnsInvestigadores"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: displayedColumnsInvestigadores;"></mat-row>
+              
+              </mat-table>
+              
+              <!-- Paginador -->
+              <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+              
+        </div>
+    
+    </div>
+ <!--
+    Las necesidad activas de todas las unidades pueden ser visualizadas
+
+    EL RESPONSABLE FORMULA NECESIDADES DE SU UNIDAD Y SOLAMENTE PODRA VISAULIZAR LAS NECESIDADES DE SU UNIDAD
+
+    PERO EL SUBDIRECTOR PUEDE VER TODAS LAS NECESIDADES DE TODAS
+
+ -->
+
+
+
+    <div class="dashboard__container" *ngIf="role === 'Responsable' || role === 'Comandante' || role === 'Sub-Director' ">
+        <div class="dashboard__container--title">
+            <label>Necesidades Activas</label>   
+        </div>
+
+        <div class="dashboard__container">
+            <app-necesidades-table></app-necesidades-table>
+        </div>
+    </div>
+
+      
+
+
+    <div class="dashboard__container" *ngIf="role === 'Sub-Director'">
+        <div class="dashboard__container--title">
+            <label>Listado de Propiedad Intelectual</label>   
+        </div>
+
+        <div class="dashboard__container">
+            <app-propiedadint-table></app-propiedadint-table>
+        </div>
+
+    </div>   
+
+
+</div>
+

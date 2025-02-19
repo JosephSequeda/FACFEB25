@@ -1,0 +1,83 @@
+$background-color: #F1F5F9;
+$white-color: #FFF;
+
+
+.form-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.elcontainer {
+  background-color: $white-color;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+
+.title {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.sub-title {
+  margin-top: 10px;
+  font-size: 20px;
+}
+
+
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+.contenedor-imagen {
+  background-color: $white-color;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+  text-align: center;
+
+  &--title {
+    text-align: left;
+
+    label {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  }
+}
+
+
+.profile-image img {   
+    background-size: cover;
+    width:150px; 
+    height:150px; 
+    border-radius:200px;
+    object-fit: cover;
+    margin-top: 25px;
+  }
+
+
+.profile-info {
+  text-align: center;
+    margin-top: 15px;
+    h2 {
+        font-size: 24px;
+    }
+}
+
+.edit-button, .logout-button {
+    margin-top: 20px;
+}

@@ -1,0 +1,1 @@
+db = db.getSiblingDB('fac_db_prueba'); // Nombre de tu base de datos

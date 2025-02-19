@@ -1,0 +1,65 @@
+<section class="vh-100">
+    <div class="container-fluid h-custom">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-md-9 col-lg-6 col-xl-5">
+          <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+            class="img-fluid" alt="Sample image">
+        </div>
+        <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+            <form [formGroup]="signInForm" class="signin-form" (ngSubmit)="onSubmit()">
+            <div class="divider d-flex align-items-center my-4">
+              <p class="text-center fw-bold mx-3 mb-0">Bienvenido</p>
+            </div>
+  
+            <!-- Email input -->
+            <div class="form-outline mb-4">
+              <input type="email" id="email" formControlName="email" class="form-control form-control-lg" placeholder="email@email.com" required>
+              <div *ngIf="hasError('email', 'required')" class="error">
+                  El email es obligatorio.
+              </div>
+              <div *ngIf="hasError('email', 'email')" class="error">
+                  Debes introducir un email válido.
+              </div>   
+
+            </div>
+  
+            <!-- Password input -->
+            <div class="form-outline mb-3 position-relative">
+              <input [type]="showPassword ? 'text' : 'password'" id="password" class="form-control form-control-lg" formControlName="password" placeholder="Introducir la contraseña" required>
+              
+              <button type="button" class="show-password-button" (click)="showPassword = !showPassword">
+                {{ showPassword ? '🙈' : '👁️' }}
+              </button>              
+              
+          
+              <div *ngIf="hasError('password', 'required')" class="error">
+                  La contraseña es obligatoria.
+              </div>
+              <div *ngIf="hasError('password', 'minLength')" class="error">
+                  La contraseña debe tener al menos 6 caracteres.
+              </div>
+          </div>
+          
+  
+            <div class="d-flex justify-content-between align-items-center">
+              <!-- Checkbox -->
+              <div class="form-check mb-0">
+                <input class="form-check-input me-2" type="checkbox" checked>
+                <span class="checkmark">Recordarme</span>
+              </div>
+              <a href="#!" class="text-body">¿Has olvidado tu contraseña?</a>
+            </div>
+  
+            <div class="text-center text-lg-start mt-4 pt-2">
+            <button type="submit" class="btn btn-primary btn-lg" style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!signInForm.valid">Iniciar Sesión</button>
+              <p class="small fw-bold mt-2 pt-1 mb-0">¿No tienes una cuenta? <a href="/login/sign-up"
+                  class="link-danger">Clic aqui para registrarse</a></p>
+            </div>
+        </form>
+        <div *ngIf="serverError" class="error">
+          {{ serverError }}
+        </div>     
+        </div>
+      </div>
+    </div>
+  </section>

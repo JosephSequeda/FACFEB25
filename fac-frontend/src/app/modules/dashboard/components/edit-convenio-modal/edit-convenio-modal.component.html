@@ -1,0 +1,27 @@
+<h2 mat-dialog-title>Editar Convenio Del Proyecto</h2>
+
+<mat-dialog-content>
+
+    <mat-form-field>
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="data.iniciarProyecto[0].nombreProyecto" disabled>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Convenio</mat-label>
+        <mat-select [(value)]="data.Convocatoria._id">
+          <mat-option *ngFor="let convenio of conveniosActivos" [value]="convenio._id">
+            {{ convenio.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions class="mat-dialog-actions justify-content-center align-items-center">
+
+    <button class="button-cancelar" mat-button (click)="onCancel()"> ❌ Cancelar</button>
+    <button class="button-save" mat-button (click)="onSave()"> 💾 Guardar</button>
+    
+
+</mat-dialog-actions>

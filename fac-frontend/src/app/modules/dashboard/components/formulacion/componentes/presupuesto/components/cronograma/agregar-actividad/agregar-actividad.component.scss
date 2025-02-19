@@ -1,0 +1,43 @@
+.large-width-form {
+  width: 100%;
+}
+
+.date-form-act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+
+.button-registrar{
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+  }
+
+  .disabled-div {
+    opacity: 0.5; /* Reduce la opacidad del div */
+    cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+    pointer-events: none; /* Evita eventos de puntero en el div */
+  }
+
+  .centrar-botones {
+    text-align: center !important; /* Alineación de texto */
+    margin-top: 20px !important; /* Margen superior */
+  }
+
+  .subtitulo{
+    text-align: center!important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 16px !important;
+    padding: 3px 0px !important;
+    line-height: 1.8 !important;
+    color: #2E3A4C  !important;
+  } 

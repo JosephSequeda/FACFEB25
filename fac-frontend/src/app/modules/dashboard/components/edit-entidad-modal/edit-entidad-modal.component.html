@@ -1,0 +1,43 @@
+<div *ngIf="entidad">
+<h2 mat-dialog-title>Editar Entidad General</h2>
+
+<mat-dialog-content>
+
+    <mat-form-field>
+        <mat-label>🏷️ Nombre</mat-label>
+        <input matInput [(ngModel)]="entidad.nombre" disabled>
+    </mat-form-field>
+    
+
+    <mat-form-field>
+        <mat-label>📃 Nit</mat-label>
+        <input matInput [(ngModel)]="entidad.nit" disabled>
+    </mat-form-field>
+
+
+    <mat-form-field>
+        <mat-label>👤 Persona A Cargo</mat-label>
+        <input matInput [(ngModel)]="entidad.personaACargo" >
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>☎️ Numero De Contacto</mat-label>
+        <input matInput [(ngModel)]="entidad.numeroDeContacto" >
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>📧 Email</mat-label>
+        <input matInput [(ngModel)]="entidad.email" >
+    </mat-form-field>
+
+
+</mat-dialog-content>
+
+<mat-dialog-actions class="mat-dialog-actions justify-content-center align-items-center">
+    <div>        
+        <button class="button-cancelar" mat-button (click)="onCancel()"> ❌ Cancelar</button>
+        <button class="button-save" mat-button (click)="onSave()"> 💾 Guardar</button>
+    </div>
+</mat-dialog-actions>
+
+</div>

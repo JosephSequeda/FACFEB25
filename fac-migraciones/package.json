@@ -1,0 +1,19 @@
+{
+  "name": "fac-migraciones",
+  "version": "1.0.0",
+  "description": "Generador de Migraciones y seeds",
+  "main": "src/start.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "mongoose": "^7.4.2"
+  },
+  "devDependencies": {
+    "migrate-mongo": "^8.0.0"
+  }
+}

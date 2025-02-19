@@ -1,0 +1,86 @@
+.mat-card {
+  width: auto;
+  min-width: 400px;
+  max-width: 1200px;
+}
+
+
+.short-width {
+  width: 30%;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.full-width {
+  width: 70%;
+  align-items: center;
+}
+
+.mat-card-title {
+  font-weight: 700;
+  font-family: "Work Sans", sans-serif;
+  letter-spacing: normal;
+  margin: 0 0 16px;
+  color: #004884;
+  padding: 0.5rem;
+}
+
+.mat-card-subtitle {
+  color: #004884;
+  font-family: "Work Sans", sans-serif;
+}
+
+.crear-modal {
+  mat-form-field {
+  width: 100% !important;
+  }
+  &__button {
+  margin: 25px 0 0 0 !important;
+  text-align: center !important;
+  }
+}
+
+
+.button-registrar{
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+  }
+
+  .disabled-div {
+    opacity: 0.5; /* Reduce la opacidad del div */
+    cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+    pointer-events: none; /* Evita eventos de puntero en el div */
+  }
+
+  .centrar-botones {
+    text-align: center !important; /* Alineación de texto */
+    margin-top: 20px !important; /* Margen superior */
+  }      
+
+  .titulo{
+    text-align: center!important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 24px !important;
+    padding: 15px 0px !important;
+    line-height: 1.8 !important;
+    color: #2E3A4C  !important;
+  }      
+
+
+  .subtitulo{
+    text-align: center!important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 15px !important;
+    padding: 15px 0px !important;
+    line-height: 1.8 !important;
+    color: #2E3A4C  !important;
+  }

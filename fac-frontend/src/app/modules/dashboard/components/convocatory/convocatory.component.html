@@ -1,0 +1,73 @@
+<div class="container">
+   <app-toast></app-toast>
+   <div class="elcontainer">
+      <div class="container-ct" style="position: relative;">
+         <button matTooltipClass="tooltip-white" matTooltip="Agregar Convocatoria" class="button-crear-convocatoria" mat-raised-button (click)="openDigCreate()">
+            <mat-icon class="iconoadd">add_circle</mat-icon>
+            Crear Convocatoria 📢
+         </button>
+      </div>
+      <div class="titulo" style="color: #004884">📋 Listado de Convenios</div>
+      <div class="parrafo">En la siguiente tabla encontrará los convenios registrados en el sistema</div>
+      <div class="container">
+         <div class="centrar-filtro">
+            <mat-form-field>
+               <input matInput (keyup)="applyFilter($event)" placeholder="Filtrar">
+            </mat-form-field>
+         </div>
+         <mat-table [dataSource]="dataSource" matSort>
+            <ng-container matColumnDef="nombreConvocatoria">
+               <mat-header-cell *matHeaderCellDef mat-sort-header>📜 Convocatoria</mat-header-cell>
+               <mat-cell *matCellDef="let convocatoria"> {{convocatoria.nombreConvocatoria}} </mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="descripcion">
+               <mat-header-cell *matHeaderCellDef mat-sort-header>📝 Descripcion </mat-header-cell>
+               <mat-cell *matCellDef="let convocatoria"> {{convocatoria.descripcion}} </mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="estado">
+               <mat-header-cell *matHeaderCellDef>🏳️ Estado</mat-header-cell>
+               <mat-cell *matCellDef="let convocatoria">
+                  <div class="toggle-container">
+                     <mat-slide-toggle [checked]="convocatoria.estado" color="primary" matTooltipClass="tooltip-white"
+                     matTooltip="Activar/desactivar Convocatoria" (change)="update(convocatoria.idConvocatoria,convocatoria.estado,convocatoria.nombreConvocatoria)">
+                     </mat-slide-toggle>
+                  </div>
+               </mat-cell>
+            </ng-container>
+            <ng-container matColumnDef="acciones">
+               <mat-header-cell *matHeaderCellDef>🛠️ Acciones </mat-header-cell>
+               <mat-cell *matCellDef="let convocatoria">
+                  <div mat-icon-button
+                     matTooltipClass="tooltip-white" 
+                     matTooltip="Configurar Proyecto" 
+                     matTooltipPosition="above"
+                     class="action-icon square-config-icon"
+                     [routerLink]="['/dashboard/project',convocatoria.idConvocatoria]">
+                     <mat-icon>settings</mat-icon>
+                  </div>
+                  <div mat-icon-button (click)="editar(convocatoria.idConvocatoria)"                          
+                     matTooltip="Editar Convenio" 
+                     matTooltipClass="tooltip-white"
+                     class="action-icon square-edit-icon"
+                     matTooltipPosition="above">
+                     <mat-icon>edit</mat-icon>
+                  </div>
+                  <div mat-icon-button
+                  (click)="deleteConvocatoria(convocatoria.idConvocatoria,convocatoria.nombreConvocatoria)"
+                  [matTooltip]="convocatoria.isFirst ? 'No se puede eliminar la convocatoria por defecto' : 'Eliminar Convenio'" 
+                  matTooltipClass="tooltip-red"
+                  matTooltipPosition="above"
+                  class="action-icon square-delete-icon"
+                  [ngClass]="{'disabled-div': convocatoria.isFirst}">
+                  <mat-icon>delete</mat-icon>
+      </div>
+      </mat-cell>
+      </ng-container>
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+      <!-- Paginador -->
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+   </div>
+</div>
+</div>

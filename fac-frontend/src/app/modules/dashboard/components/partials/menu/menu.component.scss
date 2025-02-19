@@ -1,0 +1,15 @@
+.EnlaceContainer {
+    display: flex;          /* Activar Flexbox */
+    align-items: center;    /* Alinear verticalmente al centro */
+}
+
+.Enlaces, .EnlaceIcon {
+    margin: 0;              /* Quitar márgenes, especialmente si 'p' tiene margen por defecto */
+    color: white;         /* Asegurarte de que ambos tengan el mismo color */
+    margin-right: 8px;      /* Alinear correctamente los iconos */
+}
+
+.active-link {
+    background-color: #092038; /* color de fondo ligero */
+    color: #000; /* color de texto oscuro */
+}

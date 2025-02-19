@@ -1,0 +1,86 @@
+$white-color: #FFF;
+
+
+.elcontainer {
+  background-color: $white-color;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+.parrafo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 14px  !important;
+  color: #000 !important;
+  line-height: 1.8 !important;
+}
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+
+.container-ct {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+.button-crear-convocatoria {
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+}
+
+.centrar-filtro{
+  text-align: center !important;
+  padding: 30px;
+}
+
+.square-edit-icon {
+  background-color: #FFB46C;
+  color: #ffffff;
+}
+
+.square-delete-icon {
+  background-color: #ED6667;
+  color: #ffffff;
+}
+
+.square-config-icon{
+  background-color: #001326;
+  color: #ffffff;
+}
+
+
+.action-icon {
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  height: 36px !important;
+  width: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-right: 10px !important;  // Esto añadirá margen a la derecha de cada icono.
+}
+
+.disabled-div {
+  opacity: 0.5; /* Reduce la opacidad del div */
+  cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+  pointer-events: none; /* Evita eventos de puntero en el div */
+}

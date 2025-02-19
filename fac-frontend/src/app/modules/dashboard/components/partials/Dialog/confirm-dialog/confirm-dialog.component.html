@@ -1,0 +1,15 @@
+<section class="confirm-dialog" [attr.aria-label]="data.encabezado">
+  <div class="content">
+    <div class="icon-container">
+      <mat-icon class="icon">{{data.icono}}</mat-icon>
+    </div>
+    <h2 class="title" mat-dialog-title tabindex="0">{{data.encabezado}}</h2>
+    <p class="description" tabindex="0">{{data.descripcion}}</p>
+
+    <div class="centrar-botones">      
+      <button class="button-aceptar" mat-button mat-flat-button mat-dialog-close="true">Aceptar</button>
+      <button class="button-cerrar" mat-button mat-stroked-button mat-dialog-close="false">Cancelar</button>
+    </div>
+    
+  </div>
+</section>

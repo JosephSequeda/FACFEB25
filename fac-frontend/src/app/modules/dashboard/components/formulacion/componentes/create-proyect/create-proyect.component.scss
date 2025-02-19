@@ -1,0 +1,209 @@
+$primary-color: #3772FF;
+$secondary-color: #004884;
+$danger-color: #b71c1c;
+$border-color: #E6EFFD;
+$neutral-color: #707070;
+$success-color: #069169;
+
+.disabled-div {
+  opacity: 0.5; /* Reduce la opacidad del div */
+  cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+  pointer-events: none; /* Evita eventos de puntero en el div */
+}
+
+
+.centrar-boton {
+  text-align: center !important; /* Alineación de texto */
+  margin-top: 20px !important; /* Margen superior */
+}
+
+.elcontainer {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+.button-registrar-proyecto {
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+}
+
+
+.mat-mdc-card-title {
+  --mat-card-title-text-font: 'Work Sans', sans-serif;
+  --mat-card-title-text-line-height: 1.5;
+  --mat-card-title-text-size: 24px;
+  --mat-card-title-text-tracking: normal;
+  --mat-card-title-text-weight: 700;
+  --mat-card-title-text-color: #004884;
+}
+
+/* Aumenta la especificidad */
+#errorToast.custom-toast {
+  background-color: #ff5722;
+  color: #ffffff;
+}
+
+/* o usa !important */
+.custom-toast {
+  background-color: #ff5722 !important;
+  color: #ffffff !important;
+}
+
+
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-reset {
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+@mixin status-style {
+  padding: .2rem .7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 1.5rem;
+  min-height: 2.3rem;
+  min-width: 7rem;
+  border-radius: .4rem;
+}
+
+.full-width {
+  width: 100%;
+  min-width: 400px;
+  max-width: 1200px;
+}
+
+.btnderecha,
+.botonera-dialogo,
+.botonera-tabla {
+  @include flex-center;
+}
+
+.btnderecha {
+  float: right;
+}
+
+.botonera-dialogo {
+  margin-top: 4rem;
+}
+
+.button.mat-stroked-button,
+.iconoadd {
+  border-color: $primary-color;
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 1000px;
+}
+
+.p {
+  text-align: justify;
+  line-height: 3.5;
+  color: $secondary-color;
+}
+
+.btncrear {
+  text-align: right;
+}
+
+.card {
+  @include flex-center;
+  padding: 3.3rem 2.4rem 4rem 2.4rem;
+}
+
+.Botonadd {
+  float: right;
+}
+
+.tooltip-red,
+.tooltip-white,
+.estado-activo,
+.estado-inactivo,
+.estado-deshabilitado,
+.estado-sin-gestionar {
+  @include status-style;
+}
+
+.tooltip-red {
+  background: $danger-color;
+}
+
+.tooltip-white,
+.iconoadd:hover {
+  background: $primary-color;
+  color: white;
+}
+
+.iconoadd {
+  @include button-reset;
+  fill: currentColor;
+  transition: all 0.2s;
+  padding: 0.5rem;
+}
+
+.mat-card-subtitle,
+.mat-card-title,
+td {
+  color: $secondary-color;
+  font-family: "Work Sans", sans-serif;
+}
+
+.mat-card-title {
+  font-weight: 700;
+  margin-bottom: 2.1rem;
+}
+
+.table-container {
+  margin-top: 2rem;
+  border-radius: .8rem;
+  border: solid 2px $border-color;
+  overflow: hidden;
+  
+  table {
+    padding: 3px;
+    border-radius: .5rem;
+    overflow: hidden;
+    border: solid 2px $border-color;
+    border-collapse: collapse;
+    width: 100%;
+    height: auto;
+    
+    // Other table styles...
+  }
+}
+
+.mat-table {
+  font-family: 'Work Sans', sans-serif;
+}

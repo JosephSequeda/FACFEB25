@@ -1,0 +1,35 @@
+.all{
+  background-color: #001326!important;
+  color: #fff;
+}
+
+.titulo{
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px;
+  padding: 15px 0px;
+  line-height: 1.8;
+  color: #fff;
+}
+
+.parrafo {
+  color: #FFF;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 14px ;
+  line-height: 1.8;
+}
+
+img{
+  width:350px; 
+  height:350px; 
+  border-radius:200px;
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  img{
+    padding: 10px 0px;
+    width:250px; 
+    height:250px; 
+    border-radius:200px;
+  }
+}

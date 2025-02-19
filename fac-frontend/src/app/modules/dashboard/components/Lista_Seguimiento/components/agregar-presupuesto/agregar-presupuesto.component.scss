@@ -1,0 +1,102 @@
+.agregar-presupuesto {
+  &__title {
+    padding-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+
+    label {
+      text-transform: capitalize;
+    }
+  }
+
+  &__sub-title {
+    padding-top: 20px;
+  }
+
+  &__calendar {
+    padding-top: 15px;
+
+    .select-pdf {
+      display: block;
+    }
+  }
+
+  &__button {
+    padding-top: 15px;
+    text-align: center;
+
+    button:first-child {
+      padding-right: 20px;
+    }
+  }
+}
+
+.error-format-modal {
+  color: red;
+}
+
+
+.action-icon:last-child {
+  margin-right: 0;
+}
+
+.square-update-icon {
+  background-color: #6ce9ff;
+  color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+}
+
+.square-cancel-icon {
+  background-color: #ED6667;
+  color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+}
+
+/* Estilo para los botones en la botonera */
+.centrar {
+  text-align: center; /* Alineación de texto */
+  margin-top: 20px; /* Margen superior */
+  display: flex;
+  justify-content: center; /* O ajusta según tu diseño deseado */
+  align-items: center; /* O ajusta según tu diseño deseado */
+}
+
+.button-save {
+  height: auto;
+  width: 140px;
+  padding: 10px 20px;
+  background-color: #2AC770;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-right: 10px;
+  &:hover {
+      background-color: #198754;
+  }
+}
+
+.button-cancel {
+  width: 140px;
+  height: auto;
+  padding: 10px 20px;
+  background-color: #ED6667;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-left: 10px;    
+  &:hover {
+      background-color: #dc3545;
+  }
+}  
+
+.disabled-div {
+  opacity: 0.5; /* Reduce la opacidad del div */
+  cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+  pointer-events: none; /* Evita eventos de puntero en el div */
+}
+
+.button-margin {
+  margin-right: 8px;
+}

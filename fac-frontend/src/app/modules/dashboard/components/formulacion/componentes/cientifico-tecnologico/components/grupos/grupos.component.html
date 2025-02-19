@@ -1,0 +1,71 @@
+<mat-card class="card">
+    <div class="container">
+        <div class="container-ct" style="position: relative;">
+            <button  (click)="registrarGrupo()" 
+                     mat-raised-button 
+                     class="button-registrar-grupo"
+                     matTooltipClass="tooltip-white" matTooltip="Registrar Grupo"
+                    matTooltipPosition="above">
+              📝 Registrar Grupo
+            </button>
+        </div>
+        <mat-card-title class="titulo">🗒️ Listado de Grupos</mat-card-title>
+
+        <div style="height: 10px;"></div>
+
+        <div *ngIf="dataSource?.length > 0">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 table-group">
+
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef>🏷️ Nombre</th>
+                    <td mat-cell *matCellDef="let element"> {{element.nombreGrupo}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="codigo">
+                    <th mat-header-cell *matHeaderCellDef>🆔 Codigo</th>
+                    <td mat-cell *matCellDef="let element">{{element.codigo}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="antiguedad">
+                    <th mat-header-cell *matHeaderCellDef>⌛ Antiguedad</th>
+                    <td mat-cell *matCellDef="let element">{{element.antiguedad}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="entidad">
+                    <th mat-header-cell *matHeaderCellDef>🏢 Entidad</th>
+                    <td mat-cell *matCellDef="let element">{{element.entidad}}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="acciones">
+                    <th scope="col" mat-header-cell *matHeaderCellDef>⚙️ Acciones</th>
+                    <td mat-cell *matCellDef="let row">
+                       
+                                <button mat-icon-button aria-label="Example icon-button with a heart icon"
+                                        (click)="deleteGrupo(row.codigo)" matTooltipClass="tooltip-white"
+                                        matTooltip="Eliminar"
+                                        matTooltipPosition="above">
+
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            
+                                <button (click)="updateGrupo(row)" mat-icon-button
+                                        aria-label="Example icon-button with a heart icon"
+                                        matTooltipClass="tooltip-white" matTooltip="Editar" matTooltipPosition="above">
+
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                           
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            </table
+            >
+        </div>
+        <div *ngIf="dataSource?.length === 0" class="mensaje-sin-grupos">
+            <label>📛 Sin grupos (Por Favor Registrar Minimo un Grupo)</label>
+        </div>
+
+    </div>
+</mat-card>

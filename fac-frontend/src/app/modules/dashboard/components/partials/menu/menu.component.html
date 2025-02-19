@@ -1,0 +1,12 @@
+<mat-nav-list>
+    <a mat-list-item 
+       *ngFor="let item of menuItems" 
+       [routerLink]="item.route" 
+       routerLinkActive="active-link"
+       [routerLinkActiveOptions]="{ exact: true }"> 
+        <div class="EnlaceContainer">
+            <mat-icon class="EnlaceIcon">{{item.icon}}</mat-icon> 
+            <p class="Enlaces"> {{ item.label }}</p>
+        </div>       
+    </a>
+</mat-nav-list>

@@ -1,0 +1,27 @@
+.button-save {
+    padding: 10px 20px !important;
+    background-color: #2AC770 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+  
+    &:hover {
+        background-color: #198754 !important;
+    }
+  }
+
+  .button-cancelar {
+    padding: 10px 20px !important;
+    background-color: #ED6667 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+  
+    &:hover {
+        background-color: #dc3545 !important;
+    }
+  }  

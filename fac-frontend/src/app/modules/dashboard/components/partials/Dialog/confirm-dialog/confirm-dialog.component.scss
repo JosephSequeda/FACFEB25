@@ -1,0 +1,67 @@
+/* Estilo para confirm-dialog personalizado */
+.confirm-dialog {
+  background-color: #ffffff !important; /* Color de fondo */
+  border-radius: 4px !important; /* Bordes redondeados */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important; /* Sombra */
+  padding: 20px !important; /* Relleno */
+  max-width: 400px !important; /* Ancho máximo */
+  text-align: center !important; /* Alineación de texto */
+  margin: 0 auto !important; /* Centrar horizontalmente */
+}
+
+/* Estilo para el icono */
+.icon-container {
+  font-size: 48px !important; /* Tamaño del icono */
+  margin-bottom: 10px !important; /* Margen inferior */
+}
+
+/* Estilo para el título */
+.title {
+  font-size: 24px !important; /* Tamaño del título */
+  color: #333 !important; /* Color del texto */
+  margin: 0 !important; /* Eliminar margen superior e inferior */
+}
+
+/* Estilo para la descripción */
+.description {
+  font-size: 16px !important; /* Tamaño de la descripción */
+  color: #666 !important; /* Color del texto */
+  margin: 10px 0 !important; /* Margen superior e inferior */
+}
+
+/* Estilo para los botones en la botonera */
+.centrar-botones {
+  text-align: center !important; /* Alineación de texto */
+  margin-top: 20px !important; /* Margen superior */
+}
+
+/* Estilo para el botón "Cancelar" */
+.button-cerrar {    
+  padding: 10px 20px !important;
+  background-color: #ED6667 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  margin-left: 20px;    
+  &:hover {
+      background-color: #dc3545 !important;
+  }
+}
+
+/* Estilo para el botón "Aceptar" */
+.button-aceptar {  
+  padding: 10px 20px !important;
+  background-color: #2AC770 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  margin-right: 1px;
+  &:hover {
+      background-color: #198754 !important;
+  }
+
+}

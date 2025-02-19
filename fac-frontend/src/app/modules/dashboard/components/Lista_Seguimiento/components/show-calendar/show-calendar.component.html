@@ -1,0 +1,30 @@
+
+<div class="container">
+
+<div class="show-calendar-seguimiento">
+    <div class="show-calendar-seguimiento__title">
+        <label>Actividad : {{data.name}}</label>
+    </div>
+    <div class="show-calendar-seguimiento__sub-title">
+        <label>{{SUB_TITLE}} <b>{{data.name}}</b></label>
+    </div>
+    <div class="centrar-botones">
+    <div class="show-calendar-seguimiento__calendar">
+        <mat-form-field appearance="fill">
+            <mat-label>📅 Seleccionar fecha</mat-label>
+            <input matInput [matDatepicker]="picker" (dateInput)="OnDateChange($event.value)">
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+    </div>
+</div>
+<div class="centrar-botones">
+        <div [ngClass]="{'disabled-div': !selectedDate}" (click)="saveDate()"
+        mat-raised-button class="button-save" mat-dialog-close="false">{{SAVE_DATE}}
+        </div>
+
+        <div mat-button mat-stroked-button class="button-margin button-cancel" (click)="saveDate()">🚫 {{CANCEL}}</div>
+    </div>
+    <div style="height: 20px;"></div>
+</div>
+</div>

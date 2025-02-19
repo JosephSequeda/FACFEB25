@@ -1,0 +1,72 @@
+.close-sesion {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: 15px;
+
+  label {
+    margin-left: 10px;
+    padding-top: 2px;
+    cursor: pointer;
+  }
+}
+
+.card {
+    max-width: 300px;
+  }
+
+  .el-header-image {
+    background-size: cover;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; // Cambiado a 50% para obtener un círculo perfecto
+    object-fit: cover;
+  }
+  
+
+
+  .example-header-image {
+    background-image: url('https://i.ytimg.com/vi/gKcChpK34tk/maxresdefault.jpg');
+    background-size: cover;
+    width:150px; 
+    height:150px; 
+    border-radius:200px;
+    object-fit: cover;
+  }
+
+  .mat-card{
+    background-color: rgba($color: #868686, $alpha: 0.3);
+  }
+  .parrafo-profile {
+    font-family: "Roboto", sans-serif !important;
+    font-size: 14px;
+    color: #ffffff;
+    line-height: 1.8;
+  }
+
+  .LetraBlanca {
+    color: #FFF;
+    text-align: center;
+  }
+  
+  .titulo-profile {
+	font-family: "Roboto", sans-serif !important;
+	font-size: 24px;
+	padding: 15px 0px;
+	line-height: 1.8;
+  position: relative;
+  }
+
+
+  .edit-profile-button {
+    background-color: transparent!important;
+    position: absolute; /* Posicionamos el botón de manera absoluta dentro de .titulo */
+    top: 50%; /* Lo centramos verticalmente */
+    right: 0; /* Lo movemos hacia la derecha */
+    transform: translateY(-50%); /* Ajuste fino para centrarlo verticalmente */
+    background-color: #fff; /* Damos un fondo blanco al botón */
+    border-radius: 50%; /* Hacemos que el botón sea circular */
+    padding: 5px; /* Espacio alrededor del ícono */
+  }
+

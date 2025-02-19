@@ -1,0 +1,20 @@
+
+    <form [formGroup]="updateConv" class="example-form">
+       <div>
+          <mat-card class="tarjeta2">
+             <mat-form-field class="example-full-width" appearance="fill">
+                <mat-label>🏷️ Titulo del Convenio</mat-label>
+                <input name="name" formControlName="name" [(ngModel)]="name" matInput />
+             </mat-form-field>
+          </mat-card>
+          
+          <mat-form-field class="example-full-width" appearance="fill">
+             <mat-label>📃 Descripcion del Convenio</mat-label>
+             <input name="Descripcion" formControlName="Descripcion" [(ngModel)]="Descripcion" matInput />
+          </mat-form-field>
+          
+       </div>
+    </form>
+    <mat-card-actions class="mat-dialog-actions justify-content-center align-items-center">           
+       <button *ngIf="Flag" (click)="agregar()" mat-raised-button color="primary">✏️ Registrar Convenio</button>    
+    </mat-card-actions>

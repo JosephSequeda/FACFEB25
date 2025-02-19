@@ -1,0 +1,43 @@
+<div class="elcontainer">
+  <mat-label class="titulo-grande">📁 Crear Convenio</mat-label>
+  <mat-horizontal-stepper linear #stepper>
+     <mat-step>
+       
+
+        <div class="container">
+
+          <ng-template matStepLabel>Crear ➕</ng-template>
+        </div>
+        <app-convo-new (messageEvent)="receiveMensage($event)"></app-convo-new>
+
+        
+        <div *ngIf="message">
+
+           <div>
+              <div>
+                 <mat-label class="titulo-mediano"> ¿Desea importartar alguna configuracion de Convenios anteriores? 🔄
+                 </mat-label>
+              </div>
+              
+              <mat-dialog-actions class="mat-dialog-actions justify-content-center align-items-center">
+                 <button class="boton-finalizar" mat-dialog-close="false" >No, Solo Finalizar</button>
+                 <button class="boton-afirmar" matStepperNext >Si</button>  
+              </mat-dialog-actions>
+
+           </div>
+        </div>
+
+     </mat-step>
+     <mat-step>
+        <ng-template matStepLabel>Clonar Terminos 📋</ng-template>
+        <mat-label class="titulo-mediano">📤 Elija que Convenio desea clonar</mat-label>
+        <br><br>
+        <app-clone-convo></app-clone-convo>
+        <br><br>
+        <mat-card-actions class="mat-dialog-actions justify-content-center align-items-center">
+          <button class="boton-finalizar" mat-button mat-dialog-close="false" >Clonar Términos 📋 y Finalizar ✅</button>
+        </mat-card-actions>
+
+     </mat-step>
+  </mat-horizontal-stepper>
+</div>

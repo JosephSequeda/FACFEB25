@@ -1,0 +1,28 @@
+<div class="container" *ngIf="userRole">
+  <div class="LetraBlanca">
+    <!-- Imagen de Perfil con validación para mostrar imagen por defecto si no existe -->
+    
+    <div *ngIf="userRole.imagen_perfil_url; else defaultImage">      
+      <img [style.background-image]="'url(' + environment.api + userRole.imagen_perfil_url + ')'" [src]="environment.api+userRole.imagen_perfil_url" alt="Imagen de Perfil" class="el-header-image mx-auto d-block">
+    </div>
+    
+
+    <ng-template #defaultImage>
+      <div mat-card-avatar class="example-header-image mx-auto d-block"></div>
+    </ng-template>
+    
+    <div class="titulo-profile">
+      {{userRole.profile.names}} {{userRole.profile.surname}}
+      <!-- Botón para editar perfil -->
+      <button mat-icon-button [routerLink]="['/dashboard/mi-perfil', userRole._id]" aria-label="Editar perfil" class="edit-profile-button">
+        <mat-icon style="color: rgb(255, 255, 255);">edit</mat-icon>
+      </button>
+      <div class="parrafo-profile">{{userRole.role.name}}</div> 
+    </div>
+
+    <div class="LetraBlanca close-sesion" mat-menu-item (click)="logOut()">
+      <mat-icon class="LetraBlanca">exit_to_app</mat-icon>
+      <label>Cerrar Sesión</label>
+    </div>
+  </div>
+</div>

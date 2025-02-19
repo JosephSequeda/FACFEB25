@@ -1,0 +1,89 @@
+<div class="estadisticas">
+    <div class="estadisticas-info">
+        <div class="estadisticas-info__left">
+            <div class="estadisticas-info__data">
+                <div class="estadisticas-info__data--title">
+                    <label>NOMBRE PROYECTO</label>
+                </div>
+                <div class="estadisticas-info__data--content">
+                    <label>{{projectName}}</label>
+                </div>
+            </div>
+
+            <div class="estadisticas-info__data">
+                <div class="estadisticas-info__data--title">
+                    <label>OBJETIVO DEL PROYECTO</label>
+                </div>
+                <div class="estadisticas-info__data--content">
+                    <label>{{projectObjective}}</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="estadisticas-info__right">
+            <div class="estadisticas-info__data">
+                <div class="estadisticas-info__data--title">
+                    <label>INVESTIGADOR PRINCIPAL</label>
+                </div>
+                <div class="estadisticas-info__data--content">
+                    <label>{{principal}}</label>
+                </div>
+            </div>
+
+            <div class="estadisticas-info__data">
+                <div class="estadisticas-info__data--title">
+                    <label>FECHA INICIO - CIERRE</label>
+                </div>
+                <div class="estadisticas-info__data--content">
+                    <label>{{initialDate}} - {{finalDate}}</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="estadisticas-finaciera">
+        <div class="estadisticas-finaciera__title">
+            <label>EJECUCIÓN FINANCIERA</label>
+        </div>
+        <div class="charts" *ngIf="chartConfig.data.datasets.length > 0">
+            <div style="width: 100%;">
+                <canvas
+                    baseChart 
+                    [datasets]="chartConfig.data.datasets" 
+                    [labels]="chartConfig.data.labels" 
+                    [options]="chartConfig.options" 
+                    [chartType]="chartConfig.type" 
+                    [legend]="true">                
+                </canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="estadisticas-finaciera">
+        <div class="estadisticas-finaciera__title">
+            <label>EJECUCIÓN TECNICA</label>
+        </div>
+       
+            <div *ngFor="let chartConfig of actividadesChartConfigs; let i = index">
+                <div class="title-chart">
+                    <label>Objetivo: {{cronograma[i].objetivo}}</label>
+                </div>
+                <div class="title-chart">
+                    <label>Actividad: {{cronograma[i].nombreAct}}</label>
+                </div>
+                <div class="charts">
+                    <div style="width: 100%;">
+                        <canvas
+                            baseChart
+                            [datasets]="chartConfig.data.datasets"
+                            [labels]="chartConfig.data.labels"
+                            [options]="chartConfig.options"
+                            [chartType]="chartConfig.type"
+                            [legend]="true">
+                        </canvas>
+                    </div>
+                </div>                     
+        </div>
+    </div>
+    
+</div>

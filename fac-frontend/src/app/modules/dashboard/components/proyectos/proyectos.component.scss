@@ -1,0 +1,132 @@
+$background-color: #F1F5F9;
+$background-header-color: #F3F2F7;
+$text-color: #2E3A4C;
+$white-color: #FFF;
+$background-green-button: #E4F8ED;
+$border-green-button: #2AC770;
+$background-purple-button: #EEEDFD;
+$border-purple-button: #7366F0;
+$background-orange-button: #FFF3E8;
+$border-orange-button: #FFB46C;
+$background-red-button: #FCEAEA;
+$border-red-button: #ED6667;
+
+.elcontainer {
+  background-color: $white-color;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+
+.parrafo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 14px  !important;
+  color: #000 !important;
+  line-height: 1.8 !important;
+}
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+
+.centrar-filtro{
+  text-align: center !important;
+  padding: 30px;
+}
+
+
+#tabla {
+  width: 100px;
+  margin: auto;
+}
+
+
+.badge {
+  border-radius: 12px;
+  padding: 6px 12px;
+  text-align: center;
+  font-size: 12px;
+  width: auto;
+  color: #ffffff; // texto blanco
+}
+
+.badge-active {
+  @extend .badge;
+  background-color: #2AC770; // fondo verde
+}
+
+.badge-inactive {
+  @extend .badge;
+  background-color: #ED6667; // fondo rojo o cualquier otro color que desees
+}
+
+
+.badge-success {
+  background-color: #2AC770;
+  color: #ffffff;
+}
+
+.badge-danger {
+  background-color: #ED6667;
+  color: #ffffff;
+}
+
+.dashboard-actions {
+  display: flex;
+  justify-content: space-around; // O puedes usar "space-between" si deseas que estén separados por todo el ancho disponible.
+}
+
+.action-icon {
+  border-radius: 10px;
+  cursor: pointer;
+  height: 36px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;  // Esto añadirá margen a la derecha de cada icono.
+}
+
+.container-ct {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+// Si no deseas margen en el último icono, puedes añadir esta regla:
+.action-icon:last-child {
+  margin-right: 0;
+}
+
+.square-orange-icon {
+  background-color: #FFB46C;
+  color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+}
+
+.square-red-icon {
+  background-color: #ED6667;
+  color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+}
+
+.button-actualizar-fuerza {
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+}

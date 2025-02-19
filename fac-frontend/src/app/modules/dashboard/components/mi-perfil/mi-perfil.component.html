@@ -1,0 +1,54 @@
+<div class="container">
+    <app-toast></app-toast>
+    <div>
+
+        <div *ngIf="user">                            
+                <div class="contenedor-imagen">
+                    <div class="titulo">
+                        📋 Mis Datos
+                    </div>
+
+<!-- Imagen de perfil actual o imagen seleccionada (dependiendo de showCurrentImage) -->
+<div class="profile-image">
+    <img [src]="showCurrentImage ? getProfileImageUrl() : selectedImageUrl" alt="Imagen de Perfil">
+</div>
+
+<br>
+
+<!-- Formulario para subir nueva imagen -->
+<form (submit)="uploadImage($event)" enctype="multipart/form-data" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+    <input type="file" accept="image/*" (change)="onImageSelected($event)" name="imagen_perfil">
+        
+    <button type="submit" class="btn btn-primary" *ngIf="selectedImageUrl">📷 Actualizar Imagen</button>
+</form>
+
+
+            
+
+
+                <div>            
+                <!-- Editar perfil -->
+                <div class="profile-info">
+                    <h2><strong>Email:</strong> {{ user?.email }}</h2>        
+                </div>        
+                
+                <div class="profile-info" *ngIf="user.phoneNumber">
+                    <h2><strong>Teléfono:</strong> {{ user?.phoneNumber }}</h2>        
+                </div>
+
+                <div class="profile-info" *ngIf="user.docType">
+                    <h2><strong>Tipo de Documento:</strong> {{ user?.docType }}</h2>        
+                </div>
+
+                <div class="profile-info" *ngIf="user.codeNumber">
+                    <h2><strong>Codigo:</strong> {{ user?.codeNumber }}</h2>        
+                </div>
+
+                <div class="profile-info" *ngIf="user.dependency">
+                    <h2><strong>Dependencia:</strong> {{ user?.dependency }}</h2>        
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

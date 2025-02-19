@@ -1,0 +1,167 @@
+/* Estilos Generales */
+
+.vh-100 {
+    display: flex;
+    justify-content: center; // Centra horizontalmente
+    align-items: center;     // Centra verticalmente
+}
+
+
+.container-fluid.h-custom {
+    width: 100%;       
+    height: 100%;      
+    padding-top: 45px; 
+}
+
+.form-container {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important; // Centra verticalmente
+    align-items: center !important;     // Centra horizontalmente
+    width: 100% !important;             // Ocupar todo el ancho disponible
+}
+
+
+
+.center-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.divider:after,
+.divider:before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eee;
+}
+
+.h-custom {
+    height: calc(100% - 73px);
+
+    @media (max-width: 450px) {
+        height: 100%;
+    }
+}
+
+/* Estilo de campos de entrada */
+
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100% !important;
+    padding: 7px !important;    
+    margin-bottom: 1px !important;
+    border: 1px solid #d4d4d4 !important;
+    border-radius: 1px !important;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05) inset !important;
+}
+
+/* Estilo de botones */
+
+button {
+    padding: 10px 20px !important;
+    background-color: #001326 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+
+    &:hover {
+        background-color: #0056b3 !important;
+    }
+}
+
+.btn-container {
+    text-align: center; 
+    margin-top: 20px;   
+}
+
+/* Etiquetas y otros estilos de texto */
+
+label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+    color: #08254e;
+    font-weight: 600; 
+}
+
+small {
+    font-size: 12px;
+    color: #777;
+    display: block;
+    margin-top: 5px;
+}
+
+i {
+    color: #001326; 
+}
+
+/* Imágenes y otros elementos gráficos */
+
+.profile-pic {
+    width: 370px !important; 
+    height: 100px !important; 
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 auto 10px !important;
+    background-color: #222 !important;
+    background-image: url('../../../../../assets/images/log_fuerza_aeroespacial.png') !important; 
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: cover !important; 
+    position: relative !important;
+    top: -40px !important;
+    border: 4px solid white !important; 
+    border-radius: 10px !important;
+}
+
+.col-md-8.col-lg-6.col-xl-4.offset-xl-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    padding-top: 18px; 
+}
+
+/* Estilo general del formulario */
+
+form {
+    text-align: left;
+    align-items: center;
+    max-width: 350px;
+    margin: 10px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+input {
+    margin-bottom: 20px; 
+}
+
+.back-to-login {
+    margin-top: 1px !important;
+    text-align: center !important;
+  }
+  
+  .back-to-login a {
+    font-size: 16px !important;       /* Aumenta el tamaño de la fuente */
+    font-weight: bold !important;     /* Hace el texto más grueso */
+    color: #001326 !important;        /* Color del enlace */
+    display: inline-flex !important;  /* Para alinear el ícono y el texto */
+    align-items: center !important;   /* Alinea verticalmente el ícono y el texto */
+    padding: 5px 0 !important;        /* Añade relleno arriba y abajo del enlace */  
+  }
+  
+  .back-to-login a:hover {
+    text-decoration: underline !important;
+    color: #0056b3 !important;
+  }
+  
+  

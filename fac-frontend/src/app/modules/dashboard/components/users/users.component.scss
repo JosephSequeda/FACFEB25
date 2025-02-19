@@ -1,0 +1,80 @@
+$white-color: #FFF;
+$text-color: #2E3A4C ;
+
+.parrafo{
+    text-align: center!important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 14px  !important;
+    color: #000 !important;
+    line-height: 1.8 !important;
+  }
+  .titulo{
+    text-align: center!important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 24px !important;
+    padding: 15px 0px !important;
+    line-height: 1.8 !important;
+    color: #2E3A4C  !important;
+  }
+
+
+.centrar-filtro{
+    text-align: center !important;
+    padding: 30px;
+}
+
+
+.elcontainer {
+    background-color: $white-color;
+    box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+    border-radius: 20px;
+    margin: 30px auto;
+    padding: 30px;
+    width: auto !important;
+}
+
+.action-icon {
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    height: 36px !important;
+    width: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 10px !important;  // Esto añadirá margen a la derecha de cada icono.
+  }
+
+  .dashboard-actions {
+    display: flex !important;
+    justify-content: space-around !important; // O puedes usar "space-between" si deseas que estén separados por todo el ancho disponible.
+  }
+
+
+.square-edit-icon {
+    background-color: #FFB46C;
+    color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+  }
+  
+  .square-delete-icon {
+    background-color: #ED6667;
+    color: #ffffff; // Ajusta el color del texto/icono según lo necesites.
+  }
+
+  /* Estilo para mensajes de éxito */
+.toast-success {
+    background-color: #27ae60;
+    color: #fff;
+  }
+  
+  /* Estilo para mensajes de error */
+  .toast-error {
+    background-color: #e74c3c;
+    color: #fff;
+  }
+  
+  /* Estilo para mensajes de advertencia */
+  .toast-warning {
+    background-color: #f39c12;
+    color: #fff;
+  }
+  

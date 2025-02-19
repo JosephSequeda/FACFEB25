@@ -1,0 +1,63 @@
+<div class="container">
+
+  <div class="elcontainer">
+
+    <div class="container-ct" style="position: relative;">
+      <button [routerLink]="['/dashboard/formular', convocatoriaDefault]" mat-raised-button class="button-formular-proyecto-sin-convenio">
+        📝 Formular Proyecto sin Convenio 📅
+      </button>
+    </div>
+
+    <div class="titulo">📋 Listado Convocatorias</div>
+    <div class="parrafo">En la siguiente tabla encontrará las convocatorias activas en el sistema</div>
+    
+
+
+      <div style="height: 20px;"></div>
+
+
+      <div class="centrar-filtro">
+        <mat-form-field>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Filtrar">
+        </mat-form-field>
+      </div>
+
+      <mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="nombreConvocatoria">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>📜 Convocatoria</mat-header-cell>
+          <mat-cell *matCellDef="let convocatoria"> {{convocatoria.nombreConvocatoria}} </mat-cell>
+        </ng-container>
+      
+        
+        <ng-container matColumnDef="descripcion">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>📝 Descripcion </mat-header-cell>
+          <mat-cell *matCellDef="let convocatoria"> {{convocatoria.descripcion}} </mat-cell>
+        </ng-container>
+        
+        <ng-container matColumnDef="acciones">
+          <mat-header-cell *matHeaderCellDef mat-sort-header>🛠️ Acciones</mat-header-cell>         
+            <mat-cell *matCellDef="let convocatoria">
+           
+              
+                <button mat-icon-button aria-label="Example icon-button with a heart icon" matTooltipClass="tooltip-white"
+                matTooltip="Formular Proyecto" matTooltipPosition="above"
+                (click)="formular(convocatoria.idConvocatoria)">
+                <mat-icon>settings</mat-icon>
+              </button>
+              
+          
+        </mat-cell>
+        </ng-container>
+
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      
+      </mat-table>
+      
+      <!-- Paginador -->
+      <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="container stepper-form-project">
+  <div class="elcontainer">
+  <div class="toast-container position-absolute p-3 top-0 end-0" style="z-index: 99999;">
+    <div id="errorToast" role="alert" aria-live="assertive" aria-atomic="true" class="toast bg-danger">
+        <div class="toast-header">
+            <strong class="me-auto">Error!</strong>
+            <button type="button" data-bs-dismiss="toast" aria-label="Close" class="btn-close" (click)="closeAlert()"></button>
+        </div>
+        <div class="toast-body" style="color: white;"></div>
+    </div>
+</div>
+
+  <mat-horizontal-stepper labelPosition="bottom" #stepper>
+    <mat-step>
+      <ng-template matStepLabel><label>🔥 Iniciar Proyecto</label></ng-template>
+      <app-informacion-general [stepper]="stepper" (textoCambiado)="textoHijo1 = $event"></app-informacion-general>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel><label>🧪 Componente Científico</label></ng-template>
+      <app-cientifico-tecnologico></app-cientifico-tecnologico>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel><label>📜 Composición</label></ng-template>
+      <app-detalles-generales [textoHijo2]="textoHijo1"></app-detalles-generales>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel><label>💰 Productos y Presupuesto</label></ng-template>
+      <app-presupuesto></app-presupuesto>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel><label>📎 Documentos Anexos</label></ng-template>
+      <app-anexo></app-anexo>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel><label>🚀 Registrar Proyecto</label></ng-template>
+      <app-create-proyect></app-create-proyect>
+    </mat-step>
+  </mat-horizontal-stepper>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+
+.custom-width {
+    width: 50%;  /* o cualquier otro valor que prefieras */
+  }
+  .scrollable-container {
+    max-height: 70vh;  /* O el porcentaje/valor que desees */
+    overflow-y: auto;
+}
+
+.button-save {
+    padding: 10px 20px !important;
+    background-color: #2AC770 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+    margin-right: 10px;
+    &:hover {
+        background-color: #198754 !important;
+    }
+  }
+
+  /* Estilo para los botones en la botonera */
+.centrar-botones {
+    text-align: center !important; /* Alineación de texto */
+    margin-top: 20px !important; /* Margen superior */
+  }
+
+  .button-cancel {
+    padding: 10px 20px !important;
+    background-color: #ED6667 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+    margin-left: 10px;    
+    &:hover {
+        background-color: #dc3545 !important;
+    }
+  }  
+
+
+.button-margin {
+    margin-right: 8px;
+}
+  

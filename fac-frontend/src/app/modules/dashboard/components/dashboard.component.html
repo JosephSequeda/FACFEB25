@@ -1,0 +1,31 @@
+<div class="example-container" [class.example-is-mobile]="mobileQuery.matches" *ngIf="shouldRun">
+
+  <mat-toolbar class="col-9" color="red" class="example-toolbar">
+    <div class="col-3">
+      <button mat-icon-button (click)="snav.toggle()">
+        <mat-icon>notes</mat-icon>
+      </button>
+      <a href="/dashboard">
+        <img class="logo" width="200px" height="auto"
+          src="../../../../assets/images/log_fuerza_aeroespacial.png">
+      </a>
+    </div>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
+
+    <mat-sidenav #snav [mode]="mobileQuery.matches ? 'over' : 'side'" [fixedInViewport]="mobileQuery.matches"
+      fixedTopGap="56">
+
+      <mat-nav-list>
+        <app-nav-perfil></app-nav-perfil>
+        <app-menu></app-menu>
+      </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <router-outlet></router-outlet>      
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

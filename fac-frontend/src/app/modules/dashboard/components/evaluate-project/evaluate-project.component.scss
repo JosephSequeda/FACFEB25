@@ -1,0 +1,33 @@
+.evaluate-project {
+  height: 550px;
+  overflow-y: scroll;
+}
+
+
+.elcontainer {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+.button-evaluar{
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+  }
+
+  .centrar-botones {
+    text-align: center !important; /* Alineación de texto */
+    margin-top: 20px !important; /* Margen superior */
+  }

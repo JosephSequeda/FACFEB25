@@ -1,0 +1,26 @@
+<div class="center-content">
+    <mat-card class="tarjeta">
+        <form [formGroup]="updateHonorario" (ngSubmit)="onSubmit()"class="example-form">
+
+            <div>
+                <mat-card-header>Actualizar Salario Minimo 💵</mat-card-header>
+            </div>
+
+            <div>
+                <mat-form-field appearance="fill">
+                    <mat-label>Año</mat-label>
+                    <mat-select formControlName="year">
+                        <mat-option *ngFor="let year of years" [value]="year">{{ year }}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Salario</mat-label>
+                    <input matInput formControlName="salario" type="number" placeholder="Ej. 1160000">
+                </mat-form-field>
+
+                    <button mat-raised-button type="submit">ACTUALIZAR SALARIO MÍNIMO 🔄</button>
+            </div>
+        </form>
+    </mat-card>
+</div>

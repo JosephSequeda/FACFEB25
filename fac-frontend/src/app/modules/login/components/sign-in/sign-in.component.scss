@@ -1,0 +1,69 @@
+.error {
+    color: red;
+    font-size: 1.0rem;
+    margin-top: 5px;
+}
+.divider:after,
+.divider:before {
+content: "";
+flex: 1;
+height: 1px;
+background: #eee;
+}
+.h-custom {
+height: calc(100% - 73px);
+}
+@media (max-width: 450px) {
+.h-custom {
+height: 100%;
+}
+}
+
+.form-outline {
+    position: relative !important;
+  
+    .show-password-icon {
+      position: absolute !important;
+      top: 50% !important;
+      right: 10px !important; // Puedes ajustar esto si quieres mover el ícono horizontalmente
+      transform: translateY(-50%) !important;
+      cursor: pointer !important;
+      padding: 0.5rem !important;
+  
+      i {
+        font-size: 1rem !important; // Puedes ajustar el tamaño del ícono si es necesario
+      }
+    }
+  }
+
+  
+  button {
+    padding: 10px 20px !important;
+    background-color: #001326 !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+
+    &:hover {
+        background-color: #0056b3 !important;
+    }
+}
+
+.form-outline {
+    position: relative !important;
+  
+    .show-password-button {
+      position: absolute !important;
+      top: 50% !important;
+      right: 10px !important; // Ajusta esto si necesitas mover el botón horizontalmente.
+      transform: translateY(-50%) !important;
+      background: none !important;
+      border: none !important;
+      cursor: pointer !important;
+      padding: 0.5rem !important;
+      font-size: 1rem !important; // Ajusta el tamaño si es necesario.
+    }
+  }
+  

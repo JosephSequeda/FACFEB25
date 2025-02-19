@@ -1,0 +1,95 @@
+<div class="container">
+  <app-toast></app-toast>
+    <div class="elcontainer">           
+        <div class="container-ct" style="position: relative;">
+            <button class="button-actualizar-fuerza" mat-raised-button (click)="abrirModalEditarEntidad()">
+              🔄 Actualizar Entidad Fuerza Aeroespacial Colombiana 🛩️
+            </button>
+        </div>
+        <div class="titulo">📋 Proyectos del Sistema</div>
+        <div class="parrafo">Listado de proyectos relacionados</div>
+        
+        <div class="dashboard__container">
+            <div class="centrar-filtro">
+                <mat-form-field>
+                    <input matInput (keyup)="applyFilter($event)" placeholder="Filtrar">
+                  </mat-form-field>
+            </div>
+
+    
+            <div class="dashboard__container">            
+                <mat-table [dataSource]="dataSource" matSort>
+    
+                    <!--- Nombre del Proyecto Column -->
+                    <ng-container matColumnDef="nombreProyecto">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>🏷️ Nombre </mat-header-cell>
+                      <mat-cell *matCellDef="let proyecto"> {{proyecto.nombreProyecto}} </mat-cell>
+                    </ng-container>
+                  
+                    <!--- Convenio Column -->
+                    <!-- (Suponiendo que 'convenio' es una propiedad de tu objeto proyecto) -->
+                    <ng-container matColumnDef="nombreConvocatoria">
+                      <mat-header-cell *matHeaderCellDef mat-sort-header>📜 Convenio </mat-header-cell>
+                      <mat-cell *matCellDef="let proyecto"> {{proyecto.nombreConvocatoria}} </mat-cell>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="ProyectoBloqueado">
+                        <mat-header-cell *matHeaderCellDef>🏳️ Estado</mat-header-cell>
+                        <mat-cell *matCellDef="let proyecto">
+                            <div class="badge" [ngClass]="{'badge-active': !proyecto.ProyectoBloqueado, 'badge-inactive': proyecto.ProyectoBloqueado}">
+                                {{ proyecto.ProyectoBloqueado ? 'Bloqueado' : 'Activo' }}
+                              </div>
+                          </mat-cell>
+                                            
+                      </ng-container>
+                  
+    
+                      <ng-container matColumnDef="finalizado">
+                        <mat-header-cell *matHeaderCellDef>🏁 Finalizado</mat-header-cell>
+                        <mat-cell *matCellDef="let proyecto">
+                            <span class="badge" [ngClass]="{'badge-success': proyecto.finalizado, 'badge-danger': !proyecto.finalizado}">
+                                {{ proyecto.finalizado ? 'SÍ' : 'NO' }}
+                            </span>
+                          </mat-cell>                    
+                      </ng-container>
+                      
+    
+                      <ng-container matColumnDef="date">
+                        <mat-header-cell *matHeaderCellDef mat-sort-header>📅 Fecha de Creacion </mat-header-cell>
+                        <mat-cell *matCellDef="let proyecto"> {{proyecto.date}} </mat-cell>
+                      </ng-container>
+                      
+                      <ng-container matColumnDef="acciones">
+                        <mat-header-cell *matHeaderCellDef>🛠️ Acciones </mat-header-cell>
+                        <mat-cell *matCellDef="let proyecto">                         
+                            <div class="dashboard-actions">
+    
+                                <div matTooltipClass="tooltip-white"
+                                    matTooltip="Actualizar Convenio"
+                                    matTooltipPosition="above"
+                                    class="action-icon square-orange-icon"
+                                    (click)="ActualizarConvenio(proyecto.idProyecto)">
+                                    <span class="material-icons">sync_alt</span>                                
+                                </div>
+                                
+                            </div>    
+                        </mat-cell>
+                    </ng-container>
+                    
+    
+                    <!-- ... otras columnas -->
+                  
+                    <!-- Definir las columnas que serán mostradas en la tabla -->
+                    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+                  
+                  </mat-table>
+                  
+                  <!-- Paginador -->
+                  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                  
+            </div>
+        </div>
+    </div>
+</div>
+

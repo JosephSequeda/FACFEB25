@@ -1,0 +1,168 @@
+$responsive-action: 1000px;
+
+.elcontainer {
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 24px 0 rgb(34 41 47 / 10%);
+  border-radius: 20px;
+  margin: 30px auto;
+  padding: 30px;
+  width: auto !important;
+}
+
+
+.btncrear {
+  text-align: right;
+}
+
+.example-form {
+  min-width: 150px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.short-width {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.full-width {
+  width: 75%;
+  align-items: center;
+}
+
+.mat-card-title {
+  font-weight: 100;
+  font-family: "Work Sans", sans-serif;
+  letter-spacing: normal;
+  margin: 0 0 16px;
+  color: #004884;
+  padding: 0.5rem;
+}
+
+.mat-card-subtitle {
+  color: #004884;
+  font-family: "Work Sans", sans-serif;
+}
+
+.tooltip-red {
+  background: #b71c1c;
+  font-size: 16px;
+}
+
+.tooltip-white {
+  background: #3772FF;
+
+  font-size: 16px;
+}
+
+.mat-form-field {
+  margin-top: 16px;
+}
+
+.iconoadd {
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 54px;
+  width: 54px;
+  font-size: 44px;
+  background-color: transparent;
+  color: #3772FF;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0.5rem;
+}
+
+::ng-deep {
+  mat-card {
+    .div-button-create-project {
+      text-align: center;
+      margin: 20px;
+    }
+  }
+}
+
+.error-label {
+  color: #f44336;
+  font-size: 11px;
+  top: -12 px;
+  position: relative;
+  padding-left: 10px;
+}
+
+::ng-deep {
+  mat-step-header {
+    cursor: auto !important;
+  }
+
+  .mat-step-label-selected {
+    label {
+      font-weight: bold;
+      text-decoration: underline;
+    }
+  }
+  .stepper-form-project {
+    .mat-step-text-label.ng-star-inserted {
+      label {
+        white-space: initial;
+        word-break: break-word;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: $responsive-action) {
+  .card-form {
+    margin: 20px 0;
+    padding: 0;
+  }
+}
+.button-iniciar-proyecto {
+  padding: 10px 20px;
+  background-color: #001326;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+      background-color: #0056b3;
+  }
+}
+
+.disabled-div {
+  opacity: 0.5; /* Reduce la opacidad del div */
+  cursor: not-allowed; /* Cambia el cursor del mouse a "no permitido" */
+  pointer-events: none; /* Evita eventos de puntero en el div */
+}
+
+
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+.subtitulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 17px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+.centrar-contenido-tarjeta{
+text-align: center;
+}
+

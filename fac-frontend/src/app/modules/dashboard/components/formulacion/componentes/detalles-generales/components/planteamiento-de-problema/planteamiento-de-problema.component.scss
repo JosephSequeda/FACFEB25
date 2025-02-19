@@ -1,0 +1,49 @@
+.planteamiento-card {
+  mat-form-field {
+    width: 100%;
+  }
+
+  mat-card-content {
+    padding-top: 25px;
+  }
+
+  &__btn {
+    text-align: center;
+    width: 100%;
+  }
+}
+.titulo{
+  text-align: center!important;
+  font-family: "Roboto",sans-serif !important;
+  font-size: 24px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+
+.subtitulo{  
+  font-family: "Roboto",sans-serif !important;
+  font-size: 15px !important;
+  padding: 15px 0px !important;
+  line-height: 1.8 !important;
+  color: #2E3A4C  !important;
+}
+
+.button-general {
+  padding: 10px 20px !important;
+  background-color: #001326 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.3s ease !important;
+  
+  &:hover {
+      background-color: #0056b3 !important;
+  }
+  }
+  .centrar-botones {
+    text-align: center !important; /* Alineación de texto */
+    margin-top: 20px !important; /* Margen superior */
+  }

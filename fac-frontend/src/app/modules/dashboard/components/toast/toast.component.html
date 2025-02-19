@@ -1,0 +1,9 @@
+<div class="toast-container position-absolute p-3 top-0 end-0" style="z-index: 99999;">
+    <div id="customToast" role="alert" aria-live="assertive" aria-atomic="true" class="toast">
+      <div class="toast-header">
+        <strong class="me-auto">{{ toastTitle }}</strong>
+        <button type="button" (click)="closeToast()" aria-label="Close" class="btn-close"></button>
+      </div>
+      <div class="toast-body">{{ toastMessage }}</div>
+    </div>
+  </div>  

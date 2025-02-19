@@ -1,0 +1,248 @@
+// Importación de Material Design Components al inicio
+@use "sass:math";
+@import "@material/image-list/mdc-image-list";
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@100&display=swap');
+
+.all{
+    padding-top: 20px !important;
+    padding-bottom: 100px !important;
+}
+.titulo{
+    text-align: center !important;
+    font-family: "Roboto",sans-serif !important;
+    font-size: 24px;
+    padding: 15px 0px;
+    line-height: 1.8;
+}
+
+$hexagon-width: 250px;
+$hexagon-height: $hexagon-width*.55;
+$hexagon-margin: 25px;
+$hexagon-title-color: #fff;
+$hexagon-border-color: #fff;
+$hexagon-border-color--hover: #001326;
+$hexagon-image-color: #001326;
+$honeycomb-max-width: 1200px;
+$viewport-thereshold: $hexagon-width + $hexagon-margin;
+
+body {
+  background: #001326 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+.honeycomb {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  list-style: none !important;
+  justify-content: center !important;
+  align-items: center !important;
+  max-width: $honeycomb-max-width !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  transform: translateY(#{math.div($hexagon-height, 4)}) !important;
+
+  &-cell {
+    flex: 0 1 $hexagon-width !important;
+    max-width: $hexagon-width !important;
+    height: $hexagon-height !important;
+    margin: math.div($hexagon-height, 2.1) #{math.div($hexagon-margin, 2)} $hexagon-margin !important;
+    position: relative !important;
+    padding: 0.5em !important;
+
+    text-align: center !important;
+    z-index: 1 !important;
+
+
+    &__title {
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      hyphens: auto !important;
+      word-break: break-word !important;
+      /* text-transform: uppercase !important; */
+      color: #fff !important;
+      font-weight: 600 !important;
+      font-size: 18px !important;
+      transition: opacity 350ms !important;
+      
+      > small {
+        font-weight: 300 !important;
+        margin-top: 0.25em !important;
+      }
+    }
+
+    &__image {
+      object-fit: cover !important;
+      object-position: center !important;
+    }
+    
+    &::before, &::after {
+      content: '' !important;
+    }
+
+    &::before, &::after, &__image {
+      top: -50% !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 200% !important;
+      display: block !important;
+      position: absolute !important;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%) !important;
+      z-index: -1 !important;
+    }
+
+    &::before {
+      background: $hexagon-border-color !important;
+      transform: scale(1.055) !important;
+    }
+
+    &::after {
+      background: $hexagon-image-color !important;
+      opacity: 0.5 !important;
+      transition: opacity 350ms !important;
+    }
+
+    &:hover {
+      
+      .honeycomb-cell__title {
+        opacity: 0 !important;
+      }
+      
+      &::before {
+        background: $hexagon-border-color--hover !important;
+      }
+
+      &::after {
+        opacity: 0 !important;
+      }
+    }
+  }
+
+  &__placeholder{
+    display:none !important;
+    opacity: 0 !important;
+    width: $hexagon-width !important;
+    margin: 0 #{math.div($hexagon-margin, 2)} !important;
+  }
+}
+
+@media (max-width:#{2*$viewport-thereshold}){
+  .honeycomb-cell {
+    margin: #{math.div($hexagon-margin, 2) + math.div($hexagon-height, 2)} $hexagon-margin !important;
+  }
+}
+
+@media (min-width: #{2*$viewport-thereshold}) and (max-width:#{3*$viewport-thereshold}){
+  .honeycomb-cell:nth-child(3n) {
+    margin-right: calc(50% - #{math.div($hexagon-width, 2)}) !important;
+    margin-left: calc(50% - #{math.div($hexagon-width, 2)}) !important;    
+  }
+
+  .honeycomb__placeholder:nth-child(3n + 5) {
+    display:block !important;
+  }
+}
+
+@media (min-width: #{3*$viewport-thereshold}) and (max-width:#{4*$viewport-thereshold}) {
+  .honeycomb-cell:nth-child(5n + 4) {
+    margin-left: calc(50% - #{$hexagon-width + $hexagon-margin}) !important;
+  }
+
+  .honeycomb-cell:nth-child(5n + 5) {
+    margin-right: calc(50% - #{$hexagon-width + $hexagon-margin}) !important;
+  }
+
+  .honeycomb__placeholder:nth-child(5n), .honeycomb__placeholder:nth-child(5n + 3) {
+    display:block !important;
+  }
+}
+
+@media (min-width: #{4*$viewport-thereshold}) {
+  .honeycomb-cell:nth-child(7n + 5)  {
+    margin-left: calc(50% - #{$hexagon-width*1.5 + $hexagon-margin}) !important;
+  }
+
+  .honeycomb-cell:nth-child(7n + 7), .honeycomb-cell:nth-child(7n + 5):nth-last-child(2) {
+    margin-right: calc(50% - #{$hexagon-width*1.5 + $hexagon-margin}) !important;
+  }
+
+  .honeycomb__placeholder:nth-child(7n + 7), .honeycomb__placeholder:nth-child(7n + 9), .honeycomb__placeholder:nth-child(7n + 11){
+    display:block !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@import url("https://fonts.googleapis.com/css?family=Open+Sans");
+$fontFamily: "Open Sans", sans-serif;
+
+body{
+    font-family: 'Barlow Semi Condensed', sans-serif !important;
+}
+.text-center{
+    text-align: center !important;
+}
+.mb{
+    margin-bottom: 20px !important;
+    padding: 15px !important;
+    margin: 15px !important;
+}
+.block{
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.5) !important;
+}
+.myImageList{
+    
+    @include mdc-image-list-standard-columns(5);
+    max-width: 80% !important;
+}
+.myImageList2{
+    
+    @include mdc-image-list-standard-columns(2);
+    max-width: 31% !important;
+}
+.myImageTitle{
+    
+    @include mdc-image-list-masonry-columns(1);
+    max-width: 19% !important;
+}
+
+@media(max-width :400px){
+    .myImageList{
+    
+        @include mdc-image-list-standard-columns(3);
+        max-width: 90% !important;
+    }
+    .myImageList2{
+        
+        @include mdc-image-list-standard-columns(2);
+        max-width: 60% !important;
+    }
+    .myImageTitle{
+        
+        @include mdc-image-list-masonry-columns(1);
+        max-width: 80% !important;
+    }
+}

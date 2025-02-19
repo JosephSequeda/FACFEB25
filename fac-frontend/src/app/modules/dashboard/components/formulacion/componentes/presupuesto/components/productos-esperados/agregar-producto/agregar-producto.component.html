@@ -1,0 +1,74 @@
+<div class="container">
+  <mat-card class="mat-card">
+     <mat-card-title class="titulo" *ngIf="!data.actualizar">📝 Registrar Producto</mat-card-title>
+     <mat-card-title class="titulo" *ngIf="data.actualizar">🔄 Actualizar Producto</mat-card-title>
+     <mat-card-content>
+        <form [formGroup]="registroProducto">
+           <mat-card>
+              <mat-form-field class="full-width" appearance="fill">
+                 <mat-label>📦 Tipo de Producto</mat-label>
+                 <mat-select formControlName="tipoProducto" name="typeIns">
+                    <mat-option *ngFor="let typeIn of typeIns" [value]="typeIn.descr">
+                    {{typeIn.descr}}
+                    </mat-option>
+                 </mat-select>
+              </mat-form-field>
+              <div>
+                 <mat-form-field class="full-width" appearance="fill">
+                    <mat-label>💼 Rubro Relacionado</mat-label>
+                    <mat-select formControlName="rubroRelacionado" name="Rubros">
+                       <mat-option *ngFor="let Rubro of Rubros" [value]="Rubro.descr">
+                       {{Rubro.descr}}
+                       </mat-option>
+                    </mat-select>
+                 </mat-form-field>
+              </div>
+              <div>
+                 <mat-form-field class="full-width" appearance="fill">
+                    <mat-label>📄 Descripcion</mat-label>
+                    <input formControlName="descripcion" type="text" matInput>
+                 </mat-form-field>
+              </div>
+              <div>
+                 <mat-form-field class="full-width" appearance="fill">
+                    <mat-label>📂 SubActividad</mat-label>
+                    <mat-select formControlName="subActividad" name="subActividad">
+                       <mat-option *ngFor="let subActividad of subActividades" [value]="subActividad.nombreSub">
+                       {{subActividad.nombreSub}}
+                       </mat-option>
+                    </mat-select>
+                 </mat-form-field>
+              </div>
+              <mat-card-title class="titulo">🤝 Participación</mat-card-title>
+              <div>
+                 <mat-form-field class="full-width" appearance="fill">
+                    <mat-label>✈️ Fuerza Aeroespacial Colombiana ✈️</mat-label>
+                    <input formControlName="partFuerza" type="number" matInput placeholder="Ingrese el porcentaje">
+                 </mat-form-field>
+              </div>
+              <div>
+                 <mat-form-field class="full-width" appearance="fill">
+                    <mat-label>🌐 Otros</mat-label>
+                    <input formControlName="partOtros" type="number" matInput placeholder="Ingrese el porcentaje">
+                 </mat-form-field>
+              </div>
+              <div *ngIf="registroProducto.hasError('sumNot100')">
+                 La suma de las participaciones debe ser igual a 100%
+              </div>
+           </mat-card>
+        </form>
+     </mat-card-content>
+     <div class="centrar-botones"  *ngIf="!data.actualizar">
+        <div [ngClass]="{'disabled-div': !registroProducto.valid}" (click)="guardarProducto()"
+        mat-raised-button class="button-registrar" mat-dialog-close="false">Crear
+     </div>
+</div>
+<div style="height: 10px;"></div>
+<div class="centrar-botones"  *ngIf="data.actualizar">
+<div [ngClass]="{'disabled-div': !registroProducto.valid}" (click)="updateProducto()"
+mat-raised-button class="button-registrar" mat-dialog-close="false">Actualizar
+</div>
+<div style="height: 10px;"></div>
+</div>
+</mat-card>
+</div>

@@ -1,0 +1,108 @@
+<section class="vh-100">
+  <div class="container-fluid h-custom">          
+          <div class="form-container">
+          <div class="d-flex flex-column align-items-center">                          
+            <div class="title-container">
+                <div class="profile-pic"></div>
+                <div class="back-to-login">
+                  <a (click)="goToLogin()">
+                    <i class="fas fa-arrow-left"></i>➡️ Clic aquí si deseas regresar al inicio de sesión ⬅️
+                  </a>
+                </div>
+                <br><br>                
+                <h1 style="text-align: center;">🚀 Registro Espacial! 🌌</h1>
+              </div>
+
+              <div class="w-100">
+                
+              
+                <form [formGroup]="registroForm">
+
+                <div class="form-outline mb-4">
+                    <label for="names">Nombres:</label>                                
+                    <input type="text" id="names" formControlName="names">
+                    <div *ngIf="registroForm.get('names').invalid && (registroForm.get('names').dirty || registroForm.get('names').touched)">
+                        <div *ngIf="registroForm.get('names').errors.required">
+                          El nombre es requerido.
+                        </div>
+                      </div>                
+                </div>
+
+
+                <div class="form-outline mb-4">
+                    <label for="surname">Apellidos:</label>
+                    <input type="text" id="surname" formControlName="surname">
+                    <div *ngIf="registroForm.get('surname').invalid && (registroForm.get('surname').dirty || registroForm.get('surname').touched)">
+                      <div *ngIf="registroForm.get('surname').errors.required">
+                       El apellido es requerido.
+                      </div>
+                    </div>
+                </div>
+
+                <div class="form-outline mb-4">
+                    <label for="identification">Número de identificación:</label>
+                    <input type="number" id="identification" formControlName="identification">
+                    <div *ngIf="registroForm.get('identification').invalid && (registroForm.get('identification').dirty || registroForm.get('identification').touched)">
+                      <div *ngIf="registroForm.get('identification').errors.required">
+                       Tu Número de identificación es requerido.
+                      </div>
+                    </div>                    
+                </div>
+            
+                <div class="form-outline mb-4">
+                    <label for="docType">Tipo de Documento:</label>
+                    <select id="docType" formControlName="docType">
+                      <option value="" disabled>Selecciona un tipo</option>
+                      <option value="cedula">Cédula de Ciudadanía</option>
+                      <option value="pasaporte">Pasaporte</option>
+                    </select>
+                    <div *ngIf="registroForm.get('docType').invalid && (registroForm.get('docType').dirty || registroForm.get('docType').touched)">
+                      <div *ngIf="registroForm.get('docType').errors.required">
+                       El Tipo de Documento es requerido.
+                      </div>
+                    </div>                  
+                </div>
+                          
+
+                <div class="form-outline mb-4">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" formControlName="email">
+                    <div *ngIf="registroForm.get('email').invalid && (registroForm.get('email').dirty || registroForm.get('email').touched)">
+                      <div *ngIf="registroForm.get('email').errors.required">
+                       El Email es requerido.
+                      </div>
+                    </div> 
+                </div>
+            
+                <div class="form-outline mb-4">
+                  <label for="password">Contraseña:</label>
+                  <div style="display: flex;">
+                      <input [type]="passwordVisible ? 'text' : 'password'" id="password" formControlName="password">
+                      <button type="button" (click)="togglePasswordVisibility()" style="background: none; border: none;">👁️</button>
+                  </div>
+                  <small>La contraseña debe tener al menos 8 caracteres, incluyendo una letra mayúscula y un número.</small>
+              </div>
+                              
+              <div class="form-outline mb-4">
+                  <label for="confirmPassword">Confirmar Contraseña:</label>
+                  <div style="display: flex;">
+                      <input [type]="confirmPasswordVisible ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword">
+                      <button type="button" (click)="toggleConfirmPasswordVisibility()" style="background: none; border: none;">👁️</button>
+                  </div>                             
+                  <div *ngIf="registroForm.errors && registroForm.errors['mismatch'] && (registroForm.get('password').touched || registroForm.get('confirmPassword').touched)">
+                    Las contraseñas no coinciden.
+                </div>
+                
+              </div>
+              
+              
+            <div class="center-button">
+              <button type="submit" class="btn btn-primary btn-lg" [disabled]="!registroForm.valid" (click)="onSubmit()">🖊️ Registrarse</button>
+            </div>
+          </form>
+          
+          </div>
+      </div>
+          </div>
+  </div>
+</section>

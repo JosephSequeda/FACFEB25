@@ -1,0 +1,38 @@
+<div class="container centrar">
+
+<div class="agregar-presupuesto">
+    <div class="agregar-presupuesto__title">
+        <label>{{data.name}}</label>
+    </div>
+
+    <div class="agregar-presupuesto__sub-title">
+        <label>Ingrese el presupuesto ejecutado para <b>{{data.name}}</b></label>
+        <br>
+        <label>Monto máximo:  <b>{{data.maxLimit | currency}}</b></label>
+    </div>
+
+    <div class="agregar-presupuesto__calendar">
+
+        <mat-form-field appearance="fill">
+            <mat-label>Presupuesto ejecutado</mat-label>
+            <input [(ngModel)]="presupuesto" type="number" maxlength="2" matInput (keyup)="OnDateChange($event.target.value)">
+        </mat-form-field>
+
+        <input class="select-pdf" type="file" id="file" (change)="saveBill($event.target.files)">
+        <div class="error-format-modal">
+            <label *ngIf="formatError">Por favor ingresar un documento con formato PDF</label>
+        </div>
+    </div>
+
+        <div class="centrar">
+        <div [ngClass]="{'disabled-div': !presupuesto || !fileToUpload}" class="button-save"  mat-button mat-stroked-button (click)="saveDate()">            
+            Actualizar presupuesto
+        </div>
+        <div class="button-cancel" mat-button mat-stroked-button (click)="closed()">            
+            Cancelar
+        </div>
+    </div>
+    <div style="height: 20px;"></div>
+
+</div>
+</div>

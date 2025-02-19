@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:4.4.25
+    container_name: mongo-db
+    ports:
+      - "27017:27017"
+    networks:
+      - backend_network # Asigna el contenedor a la misma red que el backend
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d
+  correrseeders:
+    build:
+      context: ./fac-migraciones
+      dockerfile: Dockerfile
+    depends_on:
+      - mongodb    
+    networks:
+      - backend_network
+  backend:
+    build:
+      context: ./fac-backend
+      dockerfile: Dockerfile
+    depends_on:
+      - mongodb
+    environment:      
+      DATABASE_FULL_URL: 'mongodb://mongo-db:27017/fac_db_prueba'
+      DATABASE_URL: 'mongodb://mongo-db:27017'
+      DATABASE_NAME: 'fac_db_prueba'
+      PORT : 8080
+      HOSTNAME : '127.0.0.1'
+    ports:
+      - "8080:8080"
+    networks:
+      - backend_network # Asigna el contenedor a la misma red que MongoDB
+    restart: on-failure
+  frontend:
+    build:
+      context: ./fac-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    networks:
+      - backend_network # Asigna el contenedor a la misma red que MongoDB y el backend
+networks:
+  backend_network: # Define la red interna para que los contenedores puedan comunicarse
+    driver: bridge
+
+volumes:
+  mongodb_data:
