@@ -19,7 +19,7 @@ Sigue estos pasos para clonar el repositorio y correr el proyecto usando Docker:
 Primero, clona el repositorio en tu máquina local usando Git:
 
 ```bash
-git clone https://github.com/gebrail/fac-renew.git
+git clone https://github.com/JosephSequeda/FACFEB25.git
 
 ```
 
@@ -28,7 +28,7 @@ git clone https://github.com/gebrail/fac-renew.git
 Después de clonar el repositorio, navega al directorio del proyecto:
 
 ```bash
-cd fac-renew
+cd facfeb25
 ```
 
 ### 3. Levantar los contenedores con Docker Compose
